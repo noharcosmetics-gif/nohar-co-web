@@ -12,8 +12,8 @@ const links = [
 export default function Footer() {
   return (
     <footer className="bg-[#102a1e] text-white">
-      <div className="mx-auto grid w-full max-w-[1240px] gap-10 px-5 py-14 md:grid-cols-[1.4fr_1fr_1fr] md:px-8">
-        <div>
+      <div className="mx-auto grid w-full max-w-[1240px] grid-cols-[1fr_1.5fr] gap-8 px-4 py-12 md:grid-cols-[1.4fr_1fr_1fr] md:px-8">
+        <div className="col-span-2 md:col-span-1">
           <span className="inline-flex rounded-2xl bg-cream px-4 py-3">
             <Image src="/assets/noharnewlogo.png" alt="Nohar Cosmetics" width={500} height={500} sizes="64px" className="h-16 w-16" />
           </span>
@@ -27,7 +27,7 @@ export default function Footer() {
 
         <nav aria-label="Footer">
           <p className="text-[11px] tracking-[0.24em] text-gold-light uppercase">Explore</p>
-          <ul className="mt-5 space-y-3 text-[14px]">
+          <ul className="mt-4 space-y-2.5 text-[13px] md:mt-5 md:space-y-3 md:text-[14px]">
             {links.map((link) => (
               <li key={link.href}>
                 <a className="text-white/70 transition-colors hover:text-white" href={link.href}>
@@ -40,7 +40,7 @@ export default function Footer() {
 
         <div>
           <p className="text-[11px] tracking-[0.24em] text-gold-light uppercase">Contact</p>
-          <ul className="mt-5 space-y-3 text-[14px]">
+          <ul className="mt-4 space-y-2.5 text-[13px] md:mt-5 md:space-y-3 md:text-[14px]">
             <li>
               <a className="text-white/70 transition-colors hover:text-white" href={PHONE_HREF}>
                 {PHONE}
@@ -66,7 +66,7 @@ export default function Footer() {
         </div>
       </div>
       <div className="border-t border-white/10">
-        <p className="mx-auto w-full max-w-[1240px] px-5 py-5 text-[13px] text-white/45 md:px-8">
+        <p className="mx-auto w-full max-w-[1240px] px-4 py-5 text-[12px] text-white/45 md:px-8 md:text-[13px]">
           © 2026 Nohar Cosmetics. All rights reserved.
         </p>
       </div>

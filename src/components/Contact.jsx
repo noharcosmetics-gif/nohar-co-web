@@ -27,7 +27,7 @@ export default function Contact() {
         aria-hidden="true"
       />
 
-      <div className="relative mx-auto w-full max-w-[1240px] px-5 py-20 md:px-8 md:py-28">
+      <div className="relative mx-auto w-full max-w-[1240px] px-4 py-14 md:px-8 md:py-28">
         <div className="mx-auto flex max-w-[760px] flex-col items-center text-center">
           <p className="flex items-center gap-3 text-[11px] font-medium tracking-[0.28em] text-gold-light uppercase">
             <span className="h-px w-10 bg-current opacity-70" aria-hidden="true" />
@@ -36,16 +36,16 @@ export default function Contact() {
           </p>
           <h2
             id="contact-heading"
-            className="mt-5 font-display font-medium text-[28px] leading-[1.2] tracking-[-0.01em] md:text-[42px]"
+            className="mt-5 font-display font-medium text-[23px] leading-[1.25] tracking-[-0.01em] md:text-[42px]"
           >
             Not sure what you need?<br className="hidden md:block" /> <em className="text-gold-light not-italic">Talk to us.</em>
           </h2>
-          <p className="mt-6 max-w-[520px] text-[14px] leading-[1.8] text-white/65 md:text-[15px]">
+          <p className="mt-6 max-w-[520px] text-[13px] leading-[1.75] text-white/65 md:text-[15px]">
             Message us on WhatsApp and our team will help you choose the right product.
           </p>
-          <div className="mt-10 flex flex-wrap justify-center gap-4">
+          <div className="mt-7 flex flex-wrap justify-center gap-3 md:mt-10 md:gap-4">
             <a
-              className="inline-flex h-14 items-center gap-3 rounded-full bg-gold px-8 text-[15px] font-medium text-white shadow-[0_18px_40px_-16px_rgba(184,137,47,0.9)] transition-colors hover:bg-[#a37724]"
+              className="inline-flex h-12 items-center gap-2.5 rounded-full bg-gold px-6 text-[14px] md:h-14 md:gap-3 md:px-8 md:text-[15px] font-medium text-white shadow-[0_18px_40px_-16px_rgba(184,137,47,0.9)] transition-colors hover:bg-[#a37724]"
               href={whatsappLink()}
               target="_blank"
               rel="noopener noreferrer"
@@ -54,7 +54,7 @@ export default function Contact() {
               Chat on WhatsApp
             </a>
             <a
-              className="inline-flex h-14 items-center gap-3 rounded-full border border-white/25 px-8 text-[15px] font-medium text-white transition-colors hover:border-gold-light hover:text-gold-light"
+              className="inline-flex h-12 items-center gap-2.5 rounded-full border border-white/25 px-6 text-[14px] md:h-14 md:gap-3 md:px-8 md:text-[15px] font-medium text-white transition-colors hover:border-gold-light hover:text-gold-light"
               href={PHONE_HREF}
             >
               <Phone className="h-[18px] w-[18px]" aria-hidden="true" />
@@ -63,22 +63,24 @@ export default function Contact() {
           </div>
         </div>
 
-        <ul className="mt-16 grid gap-5 md:mt-20 md:grid-cols-3">
+        <ul className="mt-10 grid gap-3 md:mt-20 md:gap-5 md:grid-cols-3">
           {items.map(({ title, value, href, icon: Icon, action, external }) => (
             <li key={title}>
               <a
-                className="group flex h-full flex-col rounded-[28px] border border-white/10 bg-white/[0.04] p-7 backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:border-gold-light/40 hover:bg-white/[0.07]"
+                className="group flex h-full items-center gap-4 rounded-[20px] md:flex-col md:items-start md:gap-0 border border-white/10 bg-white/[0.04] p-5 md:rounded-[28px] md:p-7 backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:border-gold-light/40 hover:bg-white/[0.07]"
                 href={href}
                 {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
               >
-                <span className="grid h-12 w-12 place-items-center rounded-full bg-gold/15 text-gold-light ring-1 ring-gold-light/30">
+                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full md:h-12 md:w-12 bg-gold/15 text-gold-light ring-1 ring-gold-light/30">
                   <Icon className="h-5 w-5 stroke-[1.5]" aria-hidden="true" />
                 </span>
-                <span className="mt-6 text-[11px] tracking-[0.24em] text-white/50 uppercase">
+                <span className="flex min-w-0 flex-col md:contents">
+                <span className="text-[10px] tracking-[0.24em] text-white/50 uppercase md:mt-6 md:text-[11px]">
                   {title}
                 </span>
-                <span className="mt-2 text-[15px] leading-[1.6] break-words">{value}</span>
-                <span className="mt-auto inline-flex items-center gap-2 pt-6 text-[13px] font-medium text-gold-light">
+                <span className="mt-1 text-[14px] leading-[1.5] break-words md:mt-2 md:text-[15px] md:leading-[1.6]">{value}</span>
+                </span>
+                <span className="mt-auto hidden items-center gap-2 pt-6 md:inline-flex text-[13px] font-medium text-gold-light">
                   {action}
                   <ArrowUpRight
                     className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"

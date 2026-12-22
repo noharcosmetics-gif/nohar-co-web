@@ -10,8 +10,10 @@ import { whatsappLink } from "@/config/contact";
 const ALL = "all";
 
 const productLabel = (count) => `${count} ${count === 1 ? "product" : "products"}`;
-const buyMessage = (product) =>
-  `Hi Nohar, I want to buy ${product.title}. Please share the details.`;
+const enquiryMessage = (product) =>
+  `Hi,
+I am interested to buy this product:
+${product.title}`;
 const askMessage = (product) =>
   `Hi Nohar, I have a question about ${product.title}.`;
 
@@ -35,23 +37,23 @@ function Picture({ src, alt, sizes, className = "p-8" }) {
   );
 }
 
-function BuyButton({ product, large = false }) {
+function EnquiryButton({ product, large = false }) {
   return (
     <a
       className={`group/buy inline-flex items-center justify-between gap-4 rounded-full bg-forest pr-1.5 pl-6 font-medium text-white transition-colors hover:bg-forest-dark ${
-        large ? "h-12 text-[14px]" : "h-12 w-full text-[14px]"
+        large ? "h-12 text-[14px]" : "h-10 w-full pl-3 text-[12px] sm:h-12 sm:pl-6 sm:text-[14px]"
       }`}
-      href={whatsappLink(buyMessage(product))}
+      href={whatsappLink(enquiryMessage(product))}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label={`Buy ${product.title} now on WhatsApp`}
+      aria-label={`Send an enquiry for ${product.title} on WhatsApp`}
     >
-      <span className="inline-flex items-center gap-2.5">
-        <FaWhatsapp className="h-[18px] w-[18px]" aria-hidden="true" />
-        Buy Now
+      <span className="inline-flex items-center gap-1.5 sm:gap-2.5">
+        <FaWhatsapp className="h-4 w-4 sm:h-[18px] sm:w-[18px]" aria-hidden="true" />
+        Send Enquiry
       </span>
       <span
-        className="grid h-9 w-9 place-items-center rounded-full bg-gold text-white transition-transform duration-300 group-hover/buy:rotate-45"
+        className={`place-items-center rounded-full bg-gold ${large ? "grid" : "hidden sm:grid"} h-9 w-9 text-white transition-transform duration-300 group-hover/buy:rotate-45`}
       >
         <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
       </span>
@@ -61,11 +63,11 @@ function BuyButton({ product, large = false }) {
 
 function Price({ product, large = false }) {
   return product.price ? (
-    <p className={`font-display font-medium text-forest ${large ? "text-[24px]" : "text-[18px]"}`}>
+    <p className={`font-display font-medium text-forest ${large ? "text-[24px]" : "text-[15px] sm:text-[18px]"}`}>
       {product.price}
     </p>
   ) : (
-    <p className={`font-display font-medium text-muted ${large ? "text-[16px]" : "text-[14px]"}`}>
+    <p className={`font-display font-medium text-muted ${large ? "text-[16px]" : "text-[12px] sm:text-[14px]"}`}>
       Price on request
     </p>
   );
@@ -119,23 +121,23 @@ function CollectionCard({ collection, active, onSelect }) {
       className="group flex w-full flex-col text-left"
     >
       <div
-        className={`relative grid aspect-[4/3] w-full place-items-center overflow-hidden rounded-[28px] bg-gradient-to-br from-sand via-cream to-white ring-1 transition-all duration-500 group-hover:shadow-premium ${
+        className={`relative grid aspect-[4/3] w-full place-items-center overflow-hidden rounded-[18px] bg-gradient-to-br from-sand via-cream to-white ring-1 transition-all duration-500 group-hover:shadow-premium sm:rounded-[28px] ${
           active ? "ring-2 ring-gold" : "ring-line"
         }`}
       >
         <Picture
           src={collection.image}
           alt=""
-          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-          className="p-10"
+          sizes="(max-width: 1024px) 50vw, 33vw"
+          className="p-4 sm:p-10"
         />
       </div>
-      <div className="mt-5 flex items-end justify-between gap-4 px-1">
+      <div className="mt-3 flex items-end justify-between gap-2 px-1 sm:mt-5 sm:gap-4">
         <div>
-          <h3 className="font-display font-medium text-[19px] leading-snug text-forest">{collection.name}</h3>
-          <p className="mt-1 text-[13px] text-muted">{productLabel(collection.productCount)}</p>
+          <h3 className="font-display font-medium text-[14px] leading-snug text-forest sm:text-[19px]">{collection.name}</h3>
+          <p className="mt-0.5 text-[12px] text-muted sm:mt-1 sm:text-[13px]">{productLabel(collection.productCount)}</p>
         </div>
-        <span className="mb-1 inline-flex items-center gap-2 text-[13px] font-medium text-forest">
+        <span className="mb-1 hidden items-center gap-2 text-[13px] font-medium text-forest sm:inline-flex">
           <span className="relative after:absolute after:-bottom-0.5 after:left-0 after:h-px after:w-0 after:bg-gold after:transition-all after:duration-300 group-hover:after:w-full">
             Explore
           </span>
@@ -188,7 +190,7 @@ function FeaturedProduct({ product }) {
         </ul>
 
         <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-4">
-          <BuyButton product={product} large />
+          <EnquiryButton product={product} large />
           <a
             className="inline-flex items-center gap-2 text-[14px] font-medium text-forest underline decoration-gold/50 underline-offset-[6px] transition-colors hover:decoration-gold"
             href={whatsappLink(askMessage(product))}
@@ -206,32 +208,33 @@ function FeaturedProduct({ product }) {
 
 function ProductCard({ product }) {
   return (
-    <article className="group flex flex-col overflow-hidden rounded-[28px] bg-white ring-1 ring-line transition-all duration-500 hover:-translate-y-1.5 hover:shadow-premium">
-      <div className="relative m-2.5 grid aspect-square place-items-center overflow-hidden rounded-[22px] bg-gradient-to-br from-sand via-cream to-white">
+    <article className="group flex flex-col overflow-hidden rounded-[18px] bg-white sm:rounded-[28px] ring-1 ring-line transition-all duration-500 hover:-translate-y-1.5 hover:shadow-premium">
+      <div className="relative m-1.5 grid aspect-square place-items-center overflow-hidden rounded-[14px] sm:m-2.5 sm:rounded-[22px] bg-gradient-to-br from-sand via-cream to-white">
         <Picture
           src={product.image}
           alt={product.title}
-          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+          sizes="(max-width: 1024px) 50vw, 33vw"
+          className="p-3 sm:p-8"
         />
         {product.collection ? (
-          <span className="absolute top-4 left-4 max-w-[75%] truncate rounded-full bg-white/90 px-3 py-1.5 text-[10px] font-medium tracking-[0.18em] text-forest uppercase backdrop-blur">
+          <span className="absolute top-4 left-4 hidden max-w-[75%] truncate sm:block rounded-full bg-white/90 px-3 py-1.5 text-[10px] font-medium tracking-[0.18em] text-forest uppercase backdrop-blur">
             {product.collection}
           </span>
         ) : null}
       </div>
 
-      <div className="flex flex-1 flex-col px-6 pt-4 pb-6">
-        <h3 className="font-display font-medium text-[18px] leading-snug text-forest">{product.title}</h3>
+      <div className="flex flex-1 flex-col px-3 pt-2 pb-3 sm:px-6 sm:pt-4 sm:pb-6">
+        <h3 className="line-clamp-2 font-display font-medium text-[13px] leading-snug text-forest sm:line-clamp-none sm:text-[18px]">{product.title}</h3>
         {product.description ? (
-          <p className="mt-2 line-clamp-2 text-[14px] leading-[1.7] text-muted">
+          <p className="mt-2 line-clamp-2 hidden text-[14px] leading-[1.7] text-muted sm:block">
             {product.description}
           </p>
         ) : null}
-        <div className="mt-auto pt-6">
-          <div className="mb-5 border-t border-line pt-4">
+        <div className="mt-auto pt-3 sm:pt-6">
+          <div className="mb-3 border-t border-line pt-2.5 sm:mb-5 sm:pt-4">
             <Price product={product} />
           </div>
-          <BuyButton product={product} />
+          <EnquiryButton product={product} />
         </div>
       </div>
     </article>
@@ -241,7 +244,7 @@ function ProductCard({ product }) {
 function FilterTabs({ collections, activeId, onChange }) {
   const tabs = [{ id: ALL, name: "All products" }, ...collections];
   return (
-    <div className="-mx-5 mt-10 overflow-x-auto px-5 md:mx-0 md:px-0">
+    <div className="-mx-4 mt-7 overflow-x-auto px-4 [scrollbar-width:none] md:mx-0 md:mt-10 md:px-0 [&::-webkit-scrollbar]:hidden">
       <div
         className="inline-flex gap-1 rounded-full bg-white p-1.5 shadow-soft ring-1 ring-line"
         role="group"
@@ -255,7 +258,7 @@ function FilterTabs({ collections, activeId, onChange }) {
               key={tab.id}
               onClick={() => onChange(tab.id)}
               aria-pressed={active}
-              className={`h-10 shrink-0 rounded-full px-5 text-[14px] font-medium whitespace-nowrap transition-colors ${
+              className={`h-9 shrink-0 rounded-full px-4 text-[13px] font-medium sm:h-10 sm:px-5 sm:text-[14px] whitespace-nowrap transition-colors ${
                 active ? "bg-forest text-white" : "text-forest hover:bg-sand"
               }`}
             >
@@ -310,7 +313,7 @@ export default function CatalogSections({ collections, products }) {
           id="collections"
           aria-labelledby="collections-heading"
         >
-          <div className="mx-auto w-full max-w-[1240px] px-5 py-20 md:px-8 md:py-28">
+          <div className="mx-auto w-full max-w-[1240px] px-4 py-14 md:px-8 md:py-28">
             <SectionHeading
               id="collections-heading"
               eyebrow="Collections"
@@ -323,11 +326,16 @@ export default function CatalogSections({ collections, products }) {
               Explore a collection to see every product in it.
             </SectionHeading>
 
-            <div className="mt-12 md:mt-16">
+            <div className="mt-8 md:mt-16">
+              {/* One collection: a wide feature card on tablets and up, the normal 2-column
+                  grid on phones. */}
               {collections.length === 1 ? (
-                <FeaturedCollection collection={collections[0]} onSelect={openCollection} />
-              ) : (
-                <div className="grid gap-x-7 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+                <div className="hidden md:block">
+                  <FeaturedCollection collection={collections[0]} onSelect={openCollection} />
+                </div>
+              ) : null}
+              {collections.length ? (
+                <div className={`grid grid-cols-2 gap-x-3 gap-y-6 sm:gap-x-7 sm:gap-y-12 lg:grid-cols-3 ${collections.length === 1 ? "md:hidden" : ""}`}>
                   {collections.map((collection) => (
                     <CollectionCard
                       key={collection.id}
@@ -337,7 +345,7 @@ export default function CatalogSections({ collections, products }) {
                     />
                   ))}
                 </div>
-              )}
+              ) : null}
             </div>
           </div>
         </section>
@@ -348,7 +356,7 @@ export default function CatalogSections({ collections, products }) {
         id="products"
         aria-labelledby="products-heading"
       >
-        <div className="mx-auto w-full max-w-[1240px] px-5 py-20 md:px-8 md:py-28">
+        <div className="mx-auto w-full max-w-[1240px] px-4 py-14 md:px-8 md:py-28">
           <SectionHeading
             id="products-heading"
             eyebrow={activeCollection ? "Collection" : "The range"}
@@ -368,11 +376,11 @@ export default function CatalogSections({ collections, products }) {
           ) : null}
 
           {shown.length === 1 ? (
-            <div className="mt-12">
+            <div className="mt-8 sm:mt-12">
               <FeaturedProduct product={shown[0]} />
             </div>
           ) : shown.length ? (
-            <div className="mt-12 grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="mt-8 grid grid-cols-2 gap-3 sm:mt-12 sm:gap-7 lg:grid-cols-3">
               {shown.map((product) => (
                 <ProductCard product={product} key={product.id} />
               ))}
