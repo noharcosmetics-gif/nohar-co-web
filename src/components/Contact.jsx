@@ -1,44 +1,94 @@
-import { Mail, MapPin, Phone } from "lucide-react";
+import { ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
 import { FaWhatsapp } from "react-icons/fa";
-import SectionHeading from "@/components/SectionHeading";
 import { ADDRESS, EMAIL, PHONE, PHONE_HREF, whatsappLink } from "@/config/contact";
 
 const items = [
-  { title: "Call Us", value: PHONE, href: PHONE_HREF, icon: Phone },
-  { title: "WhatsApp", value: PHONE, href: whatsappLink(), icon: FaWhatsapp, external: true },
-  { title: "Email", value: EMAIL, href: `mailto:${EMAIL}`, icon: Mail },
+  { title: "Call us", value: PHONE, href: PHONE_HREF, icon: Phone, action: "Call now" },
+  { title: "Email us", value: EMAIL, href: `mailto:${EMAIL}`, icon: Mail, action: "Send an email" },
   {
-    title: "Address",
+    title: "Visit us",
     value: ADDRESS,
     href: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(ADDRESS)}`,
     icon: MapPin,
+    action: "Get directions",
     external: true,
   },
 ];
 
 export default function Contact() {
   return (
-    <section className="scroll-mt-20 bg-[#f7fbf8] py-12 md:scroll-mt-24 md:py-16" id="contact">
-      <div className="mx-auto w-full max-w-[1392px] px-4 md:px-6">
-        <SectionHeading>Contact Us</SectionHeading>
-        <div className="mt-8 grid gap-4 sm:grid-cols-2 md:mt-10 lg:grid-cols-4">
-          {items.map(({ title, value, href, icon: Icon, external }) => (
+    <section
+      className="relative scroll-mt-20 overflow-hidden bg-gradient-to-b from-forest-dark to-[#102a1e] text-white md:scroll-mt-24"
+      id="contact"
+      aria-labelledby="contact-heading"
+    >
+      <div
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(226,194,126,0.16),transparent_55%)]"
+        aria-hidden="true"
+      />
+
+      <div className="relative mx-auto w-full max-w-[1240px] px-5 py-20 md:px-8 md:py-28">
+        <div className="mx-auto flex max-w-[760px] flex-col items-center text-center">
+          <p className="flex items-center gap-3 text-[11px] font-medium tracking-[0.28em] text-gold-light uppercase">
+            <span className="h-px w-10 bg-current opacity-70" aria-hidden="true" />
+            Get in touch
+            <span className="h-px w-10 bg-current opacity-70" aria-hidden="true" />
+          </p>
+          <h2
+            id="contact-heading"
+            className="mt-5 font-display font-medium text-[28px] leading-[1.2] tracking-[-0.01em] md:text-[42px]"
+          >
+            Not sure what you need?<br className="hidden md:block" /> <em className="text-gold-light not-italic">Talk to us.</em>
+          </h2>
+          <p className="mt-6 max-w-[520px] text-[14px] leading-[1.8] text-white/65 md:text-[15px]">
+            Message us on WhatsApp and our team will help you choose the right product.
+          </p>
+          <div className="mt-10 flex flex-wrap justify-center gap-4">
             <a
-              className="group rounded-[14px] border border-line bg-white p-5 transition-colors hover:border-brand"
-              href={href}
-              key={title}
-              {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+              className="inline-flex h-14 items-center gap-3 rounded-full bg-gold px-8 text-[15px] font-medium text-white shadow-[0_18px_40px_-16px_rgba(184,137,47,0.9)] transition-colors hover:bg-[#a37724]"
+              href={whatsappLink()}
+              target="_blank"
+              rel="noopener noreferrer"
             >
-              <span className="grid h-11 w-11 place-items-center rounded-full bg-brand-soft text-brand">
-                <Icon className="h-5 w-5" aria-hidden="true" />
-              </span>
-              <h3 className="mt-4 text-[13px] text-muted">{title}</h3>
-              <p className="mt-1 text-[15px] leading-[1.6] font-medium break-words group-hover:text-brand">
-                {value}
-              </p>
+              <FaWhatsapp className="h-5 w-5" aria-hidden="true" />
+              Chat on WhatsApp
             </a>
-          ))}
+            <a
+              className="inline-flex h-14 items-center gap-3 rounded-full border border-white/25 px-8 text-[15px] font-medium text-white transition-colors hover:border-gold-light hover:text-gold-light"
+              href={PHONE_HREF}
+            >
+              <Phone className="h-[18px] w-[18px]" aria-hidden="true" />
+              {PHONE}
+            </a>
+          </div>
         </div>
+
+        <ul className="mt-16 grid gap-5 md:mt-20 md:grid-cols-3">
+          {items.map(({ title, value, href, icon: Icon, action, external }) => (
+            <li key={title}>
+              <a
+                className="group flex h-full flex-col rounded-[28px] border border-white/10 bg-white/[0.04] p-7 backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:border-gold-light/40 hover:bg-white/[0.07]"
+                href={href}
+                {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+              >
+                <span className="grid h-12 w-12 place-items-center rounded-full bg-gold/15 text-gold-light ring-1 ring-gold-light/30">
+                  <Icon className="h-5 w-5 stroke-[1.5]" aria-hidden="true" />
+                </span>
+                <span className="mt-6 text-[11px] tracking-[0.24em] text-white/50 uppercase">
+                  {title}
+                </span>
+                <span className="mt-2 text-[15px] leading-[1.6] break-words">{value}</span>
+                <span className="mt-auto inline-flex items-center gap-2 pt-6 text-[13px] font-medium text-gold-light">
+                  {action}
+                  <ArrowUpRight
+                    className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                    aria-hidden="true"
+                  />
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );
