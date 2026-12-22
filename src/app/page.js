@@ -2,7 +2,6 @@ import Image from "next/image";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
-import OrderSteps from "@/components/OrderSteps";
 import Products from "@/components/Products";
 import TrustStrip from "@/components/TrustStrip";
 
@@ -37,7 +36,6 @@ export default function Home() {
         </section>
         <TrustStrip />
         <Products />
-        <OrderSteps />
         <Contact />
       </main>
       <Footer />

@@ -2,14 +2,13 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { ArrowRight, ArrowUpRight, Check, Leaf, MessageCircle } from "lucide-react";
+import { ArrowUpRight, Check, Leaf, MessageCircle } from "lucide-react";
 import { FaWhatsapp } from "react-icons/fa";
 import SectionHeading from "@/components/SectionHeading";
 import { whatsappLink } from "@/config/contact";
 
 const ALL = "all";
 
-const productLabel = (count) => `${count} ${count === 1 ? "product" : "products"}`;
 const enquiryMessage = (product) =>
   `Hi,
 I am interested to buy this product:
@@ -70,81 +69,6 @@ function Price({ product, large = false }) {
     <p className={`font-display font-medium text-muted ${large ? "text-[16px]" : "text-[12px] sm:text-[14px]"}`}>
       Price on request
     </p>
-  );
-}
-
-/* ---------- Collections ---------- */
-
-function FeaturedCollection({ collection, onSelect }) {
-  return (
-    <div className="group grid overflow-hidden rounded-[32px] bg-white shadow-soft ring-1 ring-line md:grid-cols-[1.05fr_1fr]">
-      <div className="relative grid min-h-[280px] place-items-center bg-gradient-to-br from-sand via-cream to-white md:min-h-[420px]">
-        <Picture
-          src={collection.image}
-          alt=""
-          sizes="(max-width: 768px) 100vw, 50vw"
-          className="p-10 md:p-16"
-        />
-      </div>
-      <div className="flex flex-col justify-center border-t border-line p-8 md:border-t-0 md:border-l md:p-14">
-        <p className="text-[11px] font-medium tracking-[0.28em] text-gold uppercase">
-          Featured collection
-        </p>
-        <h3 className="mt-4 font-display font-medium text-[24px] leading-[1.2] text-forest md:text-[32px]">
-          {collection.name}
-        </h3>
-        <p className="mt-4 max-w-[380px] text-[14px] leading-[1.8] text-muted">
-          {productLabel(collection.productCount)} in this collection, each one available to order
-          with our team on WhatsApp.
-        </p>
-        <button
-          type="button"
-          onClick={() => onSelect(collection.id)}
-          className="group/btn mt-8 inline-flex h-13 w-fit items-center gap-3 rounded-full border border-forest pr-2 pl-6 text-[15px] font-medium text-forest transition-colors hover:bg-forest hover:text-white"
-        >
-          View products
-          <span className="grid h-9 w-9 place-items-center rounded-full bg-forest text-white transition-colors group-hover/btn:bg-gold">
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </span>
-        </button>
-      </div>
-    </div>
-  );
-}
-
-function CollectionCard({ collection, active, onSelect }) {
-  return (
-    <button
-      type="button"
-      onClick={() => onSelect(collection.id)}
-      aria-pressed={active}
-      className="group flex w-full flex-col text-left"
-    >
-      <div
-        className={`relative grid aspect-[4/3] w-full place-items-center overflow-hidden rounded-[18px] bg-gradient-to-br from-sand via-cream to-white ring-1 transition-all duration-500 group-hover:shadow-premium sm:rounded-[28px] ${
-          active ? "ring-2 ring-gold" : "ring-line"
-        }`}
-      >
-        <Picture
-          src={collection.image}
-          alt=""
-          sizes="(max-width: 1024px) 50vw, 33vw"
-          className="p-4 sm:p-10"
-        />
-      </div>
-      <div className="mt-3 flex items-end justify-between gap-2 px-1 sm:mt-5 sm:gap-4">
-        <div>
-          <h3 className="font-display font-medium text-[14px] leading-snug text-forest sm:text-[19px]">{collection.name}</h3>
-          <p className="mt-0.5 text-[12px] text-muted sm:mt-1 sm:text-[13px]">{productLabel(collection.productCount)}</p>
-        </div>
-        <span className="mb-1 hidden items-center gap-2 text-[13px] font-medium text-forest sm:inline-flex">
-          <span className="relative after:absolute after:-bottom-0.5 after:left-0 after:h-px after:w-0 after:bg-gold after:transition-all after:duration-300 group-hover:after:w-full">
-            Explore
-          </span>
-          <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
-        </span>
-      </div>
-    </button>
   );
 }
 
@@ -300,57 +224,8 @@ export default function CatalogSections({ collections, products }) {
     ? products.filter((product) => product.collectionId === activeId)
     : products;
 
-  const openCollection = (id) => {
-    setActiveId(id);
-    document.getElementById("products")?.scrollIntoView({ behavior: "smooth", block: "start" });
-  };
-
   return (
     <>
-      {collections.length ? (
-        <section
-          className="scroll-mt-20 border-t border-line bg-white md:scroll-mt-24"
-          id="collections"
-          aria-labelledby="collections-heading"
-        >
-          <div className="mx-auto w-full max-w-[1240px] px-4 py-14 md:px-8 md:py-28">
-            <SectionHeading
-              id="collections-heading"
-              eyebrow="Collections"
-              title={
-                <>
-                  Curated for <em>everyday wellness</em>
-                </>
-              }
-            >
-              Explore a collection to see every product in it.
-            </SectionHeading>
-
-            <div className="mt-8 md:mt-16">
-              {/* One collection: a wide feature card on tablets and up, the normal 2-column
-                  grid on phones. */}
-              {collections.length === 1 ? (
-                <div className="hidden md:block">
-                  <FeaturedCollection collection={collections[0]} onSelect={openCollection} />
-                </div>
-              ) : null}
-              {collections.length ? (
-                <div className={`grid grid-cols-2 gap-x-3 gap-y-6 sm:gap-x-7 sm:gap-y-12 lg:grid-cols-3 ${collections.length === 1 ? "md:hidden" : ""}`}>
-                  {collections.map((collection) => (
-                    <CollectionCard
-                      key={collection.id}
-                      collection={collection}
-                      active={collection.id === activeId}
-                      onSelect={openCollection}
-                    />
-                  ))}
-                </div>
-              ) : null}
-            </div>
-          </div>
-        </section>
-      ) : null}
-
       <section
         className="scroll-mt-20 bg-cream md:scroll-mt-24"
         id="products"
