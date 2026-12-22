@@ -226,7 +226,7 @@ function ProductCard({ product }) {
       <div className="flex flex-1 flex-col px-3 pt-2 pb-3 sm:px-6 sm:pt-4 sm:pb-6">
         <h3 className="line-clamp-2 font-display font-medium text-[13px] leading-snug text-forest sm:line-clamp-none sm:text-[18px]">{product.title}</h3>
         {product.description ? (
-          <p className="mt-2 line-clamp-2 hidden text-[14px] leading-[1.7] text-muted sm:block">
+          <p className="mt-2 line-clamp-2 text-[14px] leading-[1.7] text-muted max-sm:hidden">
             {product.description}
           </p>
         ) : null}

@@ -36,8 +36,8 @@ export default function Home() {
           />
         </section>
         <TrustStrip />
-        <OrderSteps />
         <Products />
+        <OrderSteps />
         <Contact />
       </main>
       <Footer />

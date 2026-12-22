@@ -21,7 +21,7 @@ const steps = [
 
 export default function OrderSteps() {
   return (
-    <section className="bg-cream" aria-labelledby="how-to-order">
+    <section className="border-t border-line bg-white" aria-labelledby="how-to-order">
       <div className="mx-auto w-full max-w-[1240px] px-4 py-14 md:px-8 md:py-28">
         <SectionHeading
           id="how-to-order"
@@ -44,10 +44,10 @@ export default function OrderSteps() {
           />
           <ol className="relative grid gap-3 md:grid-cols-3 md:gap-8 md:gap-8">
             {steps.map(({ icon: Icon, title, text }, index) => (
-              <li className="group flex items-start gap-4 rounded-2xl bg-white/70 p-4 ring-1 ring-line md:flex-col md:items-center md:gap-0 md:bg-transparent md:p-0 md:text-center md:ring-0" key={title}>
+              <li className="group flex items-start gap-4 rounded-2xl bg-cream p-4 ring-1 ring-line md:flex-col md:items-center md:gap-0 md:bg-transparent md:p-0 md:text-center md:ring-0" key={title}>
                 <span className="relative grid h-12 w-12 shrink-0 place-items-center rounded-full bg-white md:h-16 md:w-16 text-forest shadow-soft ring-1 ring-line transition-all duration-300 group-hover:bg-forest group-hover:text-gold-light">
                   <Icon className="h-5 w-5 stroke-[1.5] md:h-6 md:w-6" aria-hidden="true" />
-                  <span className="absolute -top-1 -right-1 grid h-6 w-6 place-items-center rounded-full bg-gold text-[11px] font-medium text-white ring-4 ring-cream">
+                  <span className="absolute -top-1 -right-1 grid h-6 w-6 place-items-center rounded-full bg-gold text-[11px] font-medium text-white ring-4 ring-white">
                     {index + 1}
                   </span>
                 </span>
