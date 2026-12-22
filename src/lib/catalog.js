@@ -47,11 +47,19 @@ async function getEnquiryCollections() {
     }));
 }
 
+// Admin priority: 1 shows first, then 2, and so on; products without one go last.
+// Products with the same or no priority keep the backend's newest-first order.
+const priorityOf = (product) => {
+  const priority = Number(product?.priority);
+  return Number.isInteger(priority) && priority >= 1 ? priority : Infinity;
+};
+
 // Products added under Admin > Products > NoharCo Products. The backend sends each one
 // with its collection filled in, so the product carries the collection name itself.
 async function getNoharcoProducts() {
   const products = await getJson("/noharco-products/get-all");
-  return products
+  return [...products]
+    .sort((a, b) => (priorityOf(a) === priorityOf(b) ? 0 : priorityOf(a) - priorityOf(b)))
     .filter((product) => {
       const collection = product?.collectionId;
       // Hide products whose collection was moved back to nohar.in.
