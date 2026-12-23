@@ -1,0 +1,6 @@
+export const SITE_URL = "https://nohar.co.in";
+export const SITE_NAME = "Nohar Cosmetics";
+export const SITE_TITLE = "Nohar Cosmetics | Wellness Anytime, Anywhere";
+export const SITE_DESCRIPTION =
+  "Nohar Cosmetics, Nashik: explore original wellness, health and personal care products and order directly on WhatsApp.";
+export const GTM_ID = "GTM-NXPZMNBX";

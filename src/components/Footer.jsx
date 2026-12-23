@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { FaWhatsapp } from "react-icons/fa";
-import { EMAIL, PHONE, PHONE_HREF, whatsappLink } from "@/config/contact";
+import { EMAIL, FSSAI, GSTIN, PHONE, PHONE_HREF, whatsappLink } from "@/config/contact";
 
 const links = [
   { title: "Home", href: "#home" },
@@ -65,9 +65,13 @@ export default function Footer() {
         </div>
       </div>
       <div className="border-t border-white/10">
-        <p className="mx-auto w-full max-w-[1240px] px-4 py-5 text-[12px] text-white/45 md:px-8 md:text-[13px]">
-          © 2026 Nohar Cosmetics. All rights reserved.
-        </p>
+        <div className="mx-auto flex w-full max-w-[1240px] flex-col gap-2 px-4 py-5 text-[12px] text-white/45 md:flex-row md:items-center md:justify-between md:px-8 md:text-[13px]">
+          <p>© 2026 Nohar Cosmetics. All rights reserved.</p>
+          <p className="flex flex-wrap gap-x-5 gap-y-1">
+            <span>GSTIN: {GSTIN}</span>
+            <span>FSSAI No.: {FSSAI}</span>
+          </p>
+        </div>
       </div>
     </footer>
   );
