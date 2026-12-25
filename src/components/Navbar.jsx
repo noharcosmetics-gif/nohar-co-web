@@ -2,14 +2,16 @@
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { Menu, X } from "lucide-react";
 import { FaWhatsapp } from "react-icons/fa";
 import { whatsappLink } from "@/config/contact";
 
 const links = [
-  { title: "Home", href: "#home" },
-  { title: "Products", href: "#products" },
-  { title: "Contact Us", href: "#contact" },
+  { title: "Home", href: "/#home" },
+  { title: "Products", href: "/#products" },
+  { title: "Blogs", href: "/blogs" },
+  { title: "Contact Us", href: "/#contact" },
 ];
 
 export default function Navbar() {
@@ -32,7 +34,7 @@ export default function Navbar() {
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-cream/95 backdrop-blur">
       <div className="mx-auto flex w-full max-w-[1320px] items-center justify-between gap-3 px-4 py-2 md:px-8 md:py-3">
-        <a className="shrink-0" href="#home" aria-label="Nohar home" onClick={() => setOpen(false)}>
+        <Link className="shrink-0" href="/#home" aria-label="Nohar home" onClick={() => setOpen(false)}>
           <Image
             className="h-auto w-[52px] md:w-[74px]"
             src="/assets/noharnewlogo.png"
@@ -42,11 +44,11 @@ export default function Navbar() {
             sizes="74px"
             loading="eager"
           />
-        </a>
+        </Link>
 
         <nav className="hidden items-center gap-10 md:flex" aria-label="Primary navigation">
           {links.map((link) => (
-            <a
+            <Link
               className="group relative flex flex-col items-center py-3 text-[15px] whitespace-nowrap text-foreground transition-colors hover:text-forest"
               href={link.href}
               key={link.title}
@@ -56,7 +58,7 @@ export default function Navbar() {
                 className="absolute bottom-1 h-1 w-1 scale-0 rounded-full bg-gold transition-transform duration-300 group-hover:scale-100"
                 aria-hidden="true"
               />
-            </a>
+            </Link>
           ))}
         </nav>
 
@@ -96,14 +98,14 @@ export default function Navbar() {
           <ul className="border-t border-line px-4 pt-2 pb-4">
             {links.map((link) => (
               <li key={link.title}>
-                <a
+                <Link
                   className="flex items-center justify-between border-b border-line/70 py-3.5 text-[14px] font-medium text-forest"
                   href={link.href}
                   onClick={() => setOpen(false)}
                 >
                   {link.title}
                   <span className="h-1.5 w-1.5 rounded-full bg-gold" aria-hidden="true" />
-                </a>
+                </Link>
               </li>
             ))}
           </ul>

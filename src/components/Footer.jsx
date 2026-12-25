@@ -1,11 +1,13 @@
 import Image from "next/image";
+import Link from "next/link";
 import { FaWhatsapp } from "react-icons/fa";
 import { EMAIL, FSSAI, GSTIN, PHONE, PHONE_HREF, whatsappLink } from "@/config/contact";
 
 const links = [
-  { title: "Home", href: "#home" },
-  { title: "Products", href: "#products" },
-  { title: "Contact Us", href: "#contact" },
+  { title: "Home", href: "/#home" },
+  { title: "Products", href: "/#products" },
+  { title: "Blogs", href: "/blogs" },
+  { title: "Contact Us", href: "/#contact" },
 ];
 
 export default function Footer() {
@@ -29,9 +31,9 @@ export default function Footer() {
           <ul className="mt-4 space-y-2.5 text-[13px] md:mt-5 md:space-y-3 md:text-[14px]">
             {links.map((link) => (
               <li key={link.href}>
-                <a className="text-white/70 transition-colors hover:text-white" href={link.href}>
+                <Link className="text-white/70 transition-colors hover:text-white" href={link.href}>
                   {link.title}
-                </a>
+                </Link>
               </li>
             ))}
           </ul>
