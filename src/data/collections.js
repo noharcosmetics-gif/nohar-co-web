@@ -111,6 +111,16 @@ export const collectionGuides = [
     image: "https://res.cloudinary.com/dpejhjhcg/image/upload/v1789624445/collections/jpjo23zwci6zzjncrlh6.png",
     blogs: [
       {
+        slug: "curcumin-capsules-benefits-side-effects-samarth",
+        title: "Curcumin Capsules: Benefits, Side Effects, How to Take & Samarth Curcumin Price",
+        excerpt: "What curcumin capsules can and cannot do for joints and wellness, how to take them, the liver warning to know, haldi vs capsules, and the price of Samarth Curcumin Capsules. With Hindi and Marathi sections.",
+        image: "https://res.cloudinary.com/dpejhjhcg/image/upload/v1793095765/products/images/ooela4poygwtvttdocgd.jpg",
+        imageAlt: "Samarth Curcumin Capsule bottle, 60 capsules, made with turmeric (haldi)",
+        publishedAt: "2026-12-28",
+        readTime: "6 min read",
+        category: "Ayurvedic Wellness"
+      },
+      {
         slug: "green-tea-tablets-benefits-side-effects-samarth",
         title: "Green Tea Tablets: Benefits, Weight Loss Facts, Side Effects & Samarth Green Tea Price",
         excerpt: "What green tea tablets can and cannot do for weight loss, how to take them, the liver warning everyone should know, and the price of Samarth Green Tea Tablets. With Hindi and Marathi sections.",
