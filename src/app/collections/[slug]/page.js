@@ -6,7 +6,6 @@ import BlogCard from "@/components/BlogCard";
 import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
 import { whatsappLink } from "@/config/contact";
-import { MAIN_STORE_URL } from "@/config/site";
 import { getCollections } from "@/lib/collections";
 
 export async function generateStaticParams() {
@@ -60,7 +59,7 @@ export default async function CollectionPage({ params }) {
         {blogs.length ? (
           <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {blogs.map((blog) => (
-              <BlogCard blog={blog} href={`${MAIN_STORE_URL}/blogs/${blog.slug}`} key={blog.slug} />
+              <BlogCard blog={blog} href={blog.href} key={blog.slug} />
             ))}
           </div>
         ) : (

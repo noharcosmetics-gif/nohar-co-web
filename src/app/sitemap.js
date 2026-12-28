@@ -32,7 +32,7 @@ export default async function sitemap() {
       lastModified: blog.updatedAt,
       changeFrequency: "monthly",
       priority: 0.7,
-      images: [blog.image],
+      images: [new URL(blog.image, SITE_URL).href],
     })),
   ];
 }

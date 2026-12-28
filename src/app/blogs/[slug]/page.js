@@ -53,7 +53,7 @@ function structuredData(blog) {
       "@type": "BlogPosting",
       headline: blog.title,
       description: blog.metaDescription,
-      image: blog.image,
+      image: new URL(blog.image, SITE_URL).href,
       datePublished: blog.publishedAt,
       dateModified: blog.updatedAt,
       inLanguage: "en-IN",

@@ -267,3 +267,15 @@ export const collectionGuides = [
     ]
   }
 ];
+
+// Collections that exist only on this website, shown after the nohar.in ones.
+// blogSlugs are blogs from data/blogs.js, so they open on this website.
+export const ownCollections = [
+  {
+    id: "mishifa",
+    name: "Mishifa",
+    // The emblem cropped from the Mishifa Lep pack photo.
+    image: "/assets/mishifa/mishifa-logo.png",
+    blogSlugs: ["mishifa-lep-benefits-uses-how-to-apply"],
+  },
+];

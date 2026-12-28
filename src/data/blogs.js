@@ -20,10 +20,9 @@ export const blogs = [
       "Ayurvedic pain relief lep",
       "मिशिफा लेप",
     ],
-    image:
-      "https://res.cloudinary.com/dpejhjhcg/image/upload/v1797924855/noharco-products/qg1jvnr37nzqxewvad91.jpg",
-    imageWidth: 1200,
-    imageHeight: 1200,
+    image: "/assets/mishifa/mishifa-lep.jpg",
+    imageWidth: 1254,
+    imageHeight: 1254,
     imageAlt:
       "Mishifa Lep pack by Mishifa Foundation, Ayurvedic medicine for external use on swelling, sprain, joint pain and body pain",
     publishedAt: "2026-12-25",

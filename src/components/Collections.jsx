@@ -18,11 +18,14 @@ export default async function Collections() {
       <div className="mx-auto w-full max-w-[1320px] px-4 py-14 md:px-8 md:py-24">
         <SectionHeading id="collections-heading" eyebrow="Our brands" title={<>Our <em>collections</em></>} center />
 
-        <ul className="mt-8 grid grid-cols-2 gap-3 md:mt-12 md:grid-cols-3 md:gap-5 xl:grid-cols-6">
+        <ul className="mt-8 flex flex-wrap justify-center gap-3 md:mt-12 md:gap-5 xl:gap-4">
           {collections.map((collection) => (
-            <li key={collection.id}>
+            <li
+              className="w-[calc((100%-12px)/2)] md:w-[calc((100%-40px)/3)] xl:w-[calc((100%-96px)/7)]"
+              key={collection.id}
+            >
               <Link
-                className="group flex h-full flex-col justify-between rounded-[18px] border border-line bg-white p-3 shadow-soft transition-all duration-300 hover:-translate-y-1 hover:border-gold md:rounded-[22px] md:p-5"
+                className="group flex h-full flex-col justify-between rounded-[18px] border border-line bg-white p-3 shadow-soft transition-all duration-300 hover:-translate-y-1 hover:border-gold md:rounded-[22px] md:p-5 xl:p-4"
                 href={`/collections/${collection.slug}`}
               >
                 <span className="relative mx-auto block h-[84px] w-[84px] md:h-[116px] md:w-[116px]">

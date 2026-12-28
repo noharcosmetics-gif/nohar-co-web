@@ -1,5 +1,7 @@
 import { cacheLife } from "next/cache";
-import { collectionGuides } from "@/data/collections";
+import { MAIN_STORE_URL } from "@/config/site";
+import { getBlog } from "@/data/blogs";
+import { collectionGuides, ownCollections } from "@/data/collections";
 
 const SERVER_API =
   process.env.NEXT_PUBLIC_SERVER_API || "https://nohar-backend-production.up.railway.app/api/v1";
@@ -27,7 +29,8 @@ async function loadCollections() {
     }));
 }
 
-// The collections shown on nohar.in, each with its blogs, refreshed every few minutes.
+// The nohar.in collections plus this website's own, each with its blogs and their links.
+// Refreshed every few minutes.
 export async function getCollections() {
   "use cache";
   cacheLife("minutes");
@@ -40,13 +43,29 @@ export async function getCollections() {
   }
 
   const today = new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" });
-  return collections.map(({ id, name, image }) => ({
+  const storeCollections = collections.map(({ id, name, image }) => ({
     id,
     name,
     image,
     slug: slugify(name) || id,
-    blogs: (collectionGuides.find((item) => item.id === id)?.blogs || []).filter(
-      (blog) => blog.publishedAt <= today,
-    ),
+    blogs: (collectionGuides.find((item) => item.id === id)?.blogs || [])
+      .filter((blog) => blog.publishedAt <= today)
+      .map((blog) => ({ ...blog, href: `${MAIN_STORE_URL}/blogs/${blog.slug}` })),
   }));
+
+  // Skipped if the admin panel later gets a collection with the same name.
+  const extraCollections = ownCollections
+    .map(({ id, name, image, blogSlugs }) => ({
+      id,
+      name,
+      image,
+      slug: slugify(name),
+      blogs: blogSlugs
+        .map(getBlog)
+        .filter(Boolean)
+        .map((blog) => ({ ...blog, href: `/blogs/${blog.slug}` })),
+    }))
+    .filter(({ slug }) => !storeCollections.some((collection) => collection.slug === slug));
+
+  return [...storeCollections, ...extraCollections];
 }
