@@ -1,8 +1,8 @@
 import Image from "next/image";
+import Collections from "@/components/Collections";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
-import Products from "@/components/Products";
 import TrustStrip from "@/components/TrustStrip";
 
 export default function Home() {
@@ -35,7 +35,7 @@ export default function Home() {
           />
         </section>
         <TrustStrip />
-        <Products />
+        <Collections />
         <Contact />
       </main>
       <Footer />

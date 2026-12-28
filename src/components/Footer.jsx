@@ -5,7 +5,6 @@ import { EMAIL, FSSAI, GSTIN, PHONE, PHONE_HREF, whatsappLink } from "@/config/c
 
 const links = [
   { title: "Home", href: "/#home" },
-  { title: "Products", href: "/#products" },
   { title: "Blogs", href: "/blogs" },
   { title: "Contact Us", href: "/#contact" },
 ];

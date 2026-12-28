@@ -1,8 +1,10 @@
 import { SITE_URL } from "@/config/site";
 import { blogs } from "@/data/blogs";
+import { getCollections } from "@/lib/collections";
 
-// The home page is a single page; its sections (#products, #contact) are not separate URLs.
-export default function sitemap() {
+// The home page is a single page; its sections (#collections, #contact) are not separate URLs.
+export default async function sitemap() {
+  const collections = await getCollections();
   const latestBlog = blogs.reduce((latest, blog) => (blog.updatedAt > latest ? blog.updatedAt : latest), "");
 
   return [
@@ -18,6 +20,11 @@ export default function sitemap() {
       changeFrequency: "weekly",
       priority: 0.8,
     },
+    ...collections.map((collection) => ({
+      url: `${SITE_URL}/collections/${collection.slug}`,
+      changeFrequency: "weekly",
+      priority: 0.7,
+    })),
     ...blogs.map((blog) => ({
       url: `${SITE_URL}/blogs/${blog.slug}`,
       lastModified: blog.updatedAt,
