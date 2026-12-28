@@ -22,6 +22,8 @@ export default async function sitemap() {
     },
     ...collections.map((collection) => ({
       url: `${SITE_URL}/collections/${collection.slug}`,
+      // Blogs are listed newest first.
+      lastModified: collection.blogs[0]?.publishedAt,
       changeFrequency: "weekly",
       priority: 0.7,
     })),
