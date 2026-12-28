@@ -1,4 +1,4 @@
-export const SITE_URL = "https://nohar.co.in";
+export const SITE_URL = "https://www.noharcosmetics.com";
 // The online store, where the collection blogs are published.
 export const MAIN_STORE_URL = "https://www.nohar.in";
 export const SITE_NAME = "Nohar Cosmetics";
