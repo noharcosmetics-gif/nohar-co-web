@@ -9,7 +9,7 @@ import { whatsappLink } from "@/config/contact";
 
 const links = [
   { title: "Home", href: "/#home" },
-  { title: "Blogs", href: "/blogs" },
+  { title: "Collections", href: "/#collections" },
   { title: "Contact Us", href: "/#contact" },
 ];
 
