@@ -225,6 +225,16 @@ export const collectionGuides = [
         category: "Ayurvedic Wellness"
       },
       {
+        slug: "tulsi-ras-benefits-uses-hhi-panch-tulsi-drops",
+        title: "Tulsi Ras Benefits, How to Use Tulsi Drops, Side Effects & HHI Tulsi Ras Price",
+        excerpt: "What tulsi ras is, what research says about tulsi for stress and immunity, how many drops to take in water, who should be careful, and the price of HHI Tulsi Ras (five types of tulsi). With Hindi and Marathi sections.",
+        image: "https://res.cloudinary.com/dpejhjhcg/image/upload/v1798369667/products/images/uq3sdzejfvsd4zk6ce2u.jpg",
+        imageAlt: "HHI Tulsi Ras 25ml box, an extract of five types of tulsi by Happy Health India",
+        publishedAt: "2026-12-29",
+        readTime: "6 min read",
+        category: "Ayurvedic Wellness"
+      },
+      {
         slug: "ashwagandha-benefits-side-effects-hhi-ashwagandha-tablets",
         title: "Ashwagandha Benefits, Side Effects, Best Time to Take & HHI Ashwagandha Tablets Price",
         excerpt: "Which ashwagandha benefits research supports, how and when to take it, side effects, who should avoid it and the price of HHI Ashwagandha tablets. With Hindi and Marathi sections.",
