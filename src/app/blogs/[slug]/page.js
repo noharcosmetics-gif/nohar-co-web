@@ -95,16 +95,16 @@ function Heading({ id, children }) {
   );
 }
 
-function OrderButton({ product }) {
+function EnquiryButton({ product }) {
   return (
     <a
       className="mt-5 inline-flex items-center justify-center gap-2 rounded-full bg-white px-6 py-3 text-[14px] font-medium text-forest transition-colors hover:bg-cream"
-      href={whatsappLink(`Hi Nohar, I would like to order ${product}.`)}
+      href={whatsappLink(`Hi Nohar, I would like to enquire about ${product}.`)}
       target="_blank"
       rel="noopener noreferrer"
     >
       <FaWhatsapp className="h-5 w-5" aria-hidden="true" />
-      Order {product} on WhatsApp
+      Send Enquiry on WhatsApp
     </a>
   );
 }
@@ -289,7 +289,7 @@ export default async function BlogPage({ params }) {
             <p className="mt-2 text-[14px] leading-[1.75] text-white/70">
               Message our team on WhatsApp to check availability and place your order.
             </p>
-            <OrderButton product={blog.productName} />
+            <EnquiryButton product={blog.productName} />
           </aside>
 
           <p className="mt-8 text-[12px] leading-[1.7] text-muted">
