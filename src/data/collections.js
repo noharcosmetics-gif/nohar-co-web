@@ -158,6 +158,16 @@ export const collectionGuides = [
     image: "https://res.cloudinary.com/dpejhjhcg/image/upload/v1796543364/collections/wlh0vdajgpmjmky5bqpz.png",
     blogs: [
       {
+        slug: "recuri-omega-3-liquid-benefits-dosage-price",
+        title: "Recuri Omega 3 Liquid (Reicuri Paradox): Benefits, Dosage, Side Effects & Price",
+        excerpt: "What is inside Recuri (Reicuri) Paradox Omega 3 Liquid, EPA and DHA per 5 ml, what research says, how to take and store it, who should be careful, and the price. With Hindi and Marathi sections.",
+        image: "https://res.cloudinary.com/dpejhjhcg/image/upload/v1796543510/products/images/nrz1kf64yog4q9ibqzgj.png",
+        imageAlt: "Reicuri Paradox Omega 3 Liquid 225ml bottle and box, triglyceride form fish oil",
+        publishedAt: "2026-12-30",
+        readTime: "6 min read",
+        category: "Vitamins & Supplements"
+      },
+      {
         slug: "recuri-products-reicuri-price-list-guide",
         title: "Recuri Products (Reicuri): Full Range, Price List & Which One to Choose",
         excerpt: "Recuri, Recuiri or Reicuri? The correct brand name, every Reicuri product with live prices, what each one is for, and a closer look at Reicuri Artro Fit joint vials. With Hindi and Marathi sections.",
