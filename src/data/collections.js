@@ -111,6 +111,16 @@ export const collectionGuides = [
     image: "https://res.cloudinary.com/dpejhjhcg/image/upload/v1789624445/collections/jpjo23zwci6zzjncrlh6.png",
     blogs: [
       {
+        slug: "samarth-nabheesutra-oil-price-packs-how-to-apply",
+        title: "Samarth Nabheesutra Oil Price: Pack of 1, 2 or 3? How to Apply Nabhi Oil at Night",
+        excerpt: "Samarth Nabheesutra (nabhi sutra) Oil pack prices compared, how long one 30ml bottle lasts, which pack to choose, and a simple step-by-step night routine. With Hindi and Marathi sections.",
+        image: "https://res.cloudinary.com/dpejhjhcg/image/upload/v1793098642/products/images/sgbsjg2laofkjmlqyulq.jpg",
+        imageAlt: "Samarth Nabheesutra Oil 30ml bottle, available in packs of 1, 2 and 3",
+        publishedAt: "2026-12-30",
+        readTime: "5 min read",
+        category: "Ayurvedic Wellness"
+      },
+      {
         slug: "curcumin-capsules-benefits-side-effects-samarth",
         title: "Curcumin Capsules: Benefits, Side Effects, How to Take & Samarth Curcumin Price",
         excerpt: "What curcumin capsules can and cannot do for joints and wellness, how to take them, the liver warning to know, haldi vs capsules, and the price of Samarth Curcumin Capsules. With Hindi and Marathi sections.",
