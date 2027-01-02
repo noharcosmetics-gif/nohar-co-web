@@ -111,6 +111,16 @@ export const collectionGuides = [
     image: "https://res.cloudinary.com/dpejhjhcg/image/upload/v1789624445/collections/jpjo23zwci6zzjncrlh6.png",
     blogs: [
       {
+        slug: "face-wash-for-oily-skin-samarth-freshora-glow-boost",
+        title: "Face Wash for Oily and Glowing Skin: How to Choose and Use It",
+        excerpt: "How to pick a face wash for your skin type, the right way to wash your face, and a clear look at the ingredients and price of Samarth Freshora Glow Boost Face Wash. With Hindi and Marathi sections.",
+        image: "https://res.cloudinary.com/dpejhjhcg/image/upload/v1792048761/products/images/yhsde21f7orhke6z6ke4.jpg",
+        imageAlt: "Samarth Freshora Glow Boost Face Wash 100ml tube with AHA, BHA, niacinamide, aloe vera and vitamin E",
+        publishedAt: "2027-01-02",
+        readTime: "6 min read",
+        category: "Skin Care"
+      },
+      {
         slug: "samarth-nabheesutra-oil-price-packs-how-to-apply",
         title: "Samarth Nabheesutra Oil Price: Pack of 1, 2 or 3? How to Apply Nabhi Oil at Night",
         excerpt: "Samarth Nabheesutra (nabhi sutra) Oil pack prices compared, how long one 30ml bottle lasts, which pack to choose, and a simple step-by-step night routine. With Hindi and Marathi sections.",
